@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Blok Akışı | Oyunlar</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main class="app">
+    <section class="game-card">
+
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">OYUNLAR</p>
+          <h1>BLOK AKIŞI</h1>
+          <p class="subtitle">Blokları yerleştir, satırları temizle, ritmi koru.</p>
+        </div>
+
+        <button id="pauseBtn"
+                class="icon-btn"
+                aria-label="Oyunu duraklat"
+                title="Duraklat">
+          Ⅱ
+        </button>
+      </header>
+
+      <div class="mode-badge" id="modeBadge">MOD SEÇİLMEDİ</div>
+
+      <div class="game-layout">
+
+        <aside class="panel stats">
+          <div class="stat">
+            <span>SKOR</span>
+            <strong id="score">0</strong>
+          </div>
+
+          <div class="stat">
+            <span>SEVİYE</span>
+            <strong id="level">1</strong>
+          </div>
+
+          <div class="stat">
+            <span>SATIR</span>
+            <strong id="lines">0</strong>
+          </div>
+
+          <div class="stat">
+            <span>EN İYİ</span>
+            <strong id="highScore">0</strong>
+          </div>
+        </aside>
+
+        <div class="board-wrap" id="boardWrap">
+          <canvas id="game"
+                  width="300"
+                  height="600"
+                  aria-label="Blok Akışı oyun alanı"></canvas>
+
+          <div id="overlay" class="overlay active">
+            <div class="overlay-box">
+              <h2 id="overlayTitle">BLOK AKIŞI</h2>
+              <p id="overlayText">Bir mod seçerek oyuna başla.</p>
+              <button id="startBtn" class="primary-btn">ANA MENÜ</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="panel side">
+          <div class="next-box">
+            <span>SONRAKİ</span>
+            <canvas id="next" width="120" height="120"></canvas>
+          </div>
+
+          <div class="controls">
+            <span>MASAÜSTÜ</span>
+            <p>← → Hareket</p>
+            <p>↑ Döndür</p>
+            <p>↓ Hızlandır</p>
+            <p>Boşluk: Bırak</p>
+            <p>P: Duraklat</p>
+          </div>
+        </aside>
+
+      </div>
+
+      <div class="gesture-hint">
+        Mobil: sola/sağa kaydır, yukarı kaydırarak döndür, aşağı kaydırarak bırak.
+      </div>
+
+      <div class="mobile-controls">
+        <button data-action="left">←</button>
+        <button data-action="rotate">↻</button>
+        <button data-action="right">→</button>
+        <button data-action="down">↓</button>
+        <button data-action="drop" class="wide">HIZLI BIRAK</button>
+      </div>
+
+      <footer>
+        <span>Her 10 satırda seviye artar.</span>
+        <button id="menuButton" class="text-button">Mod Seçimine Dön</button>
+      </footer>
+
+    </section>
+  </main>
+
+  <div id="tutorialScreen" class="full-screen-modal active">
+    <div class="modal-card">
+      <span class="modal-tag">İLK ADIM</span>
+      <h2>Oynanış</h2>
+
+      <div class="tutorial-grid">
+        <div class="tutorial-box">
+          <strong>📱 Mobil</strong>
+          <p>Sola kaydır: sola git</p>
+          <p>Sağa kaydır: sağa git</p>
+          <p>Yukarı kaydır: döndür</p>
+          <p>Aşağı kaydır: hızlı bırak</p>
+        </div>
+
+        <div class="tutorial-box">
+          <strong>⌨️ Masaüstü</strong>
+          <p>← → hareket</p>
+          <p>↑ döndür</p>
+          <p>↓ hızlandır</p>
+          <p>Boşluk: hızlı bırak</p>
+        </div>
+      </div>
+
+      <button id="tutorialContinue" class="primary-btn">
+        DEVAM ET
+      </button>
+    </div>
+  </div>
+
+  <div id="menuScreen" class="full-screen-modal">
+    <div class="modal-card menu-card">
+      <span class="modal-tag">MOD SEÇİMİ</span>
+      <h2>Nasıl oynamak istersin?</h2>
+      <p class="menu-description">
+        Her modun düşüş hızı ve ilerleyiş yapısı farklıdır.
+      </p>
+
+      <div class="mode-grid">
+        <button class="mode-card" data-mode="classic">
+          <span class="mode-icon">🎮</span>
+          <strong>Klasik</strong>
+          <small>Dengeli hız, her seviyede düzenli artış.</small>
+        </button>
+
+        <button class="mode-card" data-mode="hard">
+          <span class="mode-icon">🔥</span>
+          <strong>Zor</strong>
+          <small>Daha hızlı başlangıç ve daha sert seviye artışı.</small>
+        </button>
+
+        <button class="mode-card" data-mode="random">
+          <span class="mode-icon">🎲</span>
+          <strong>Random</strong>
+          <small>Bloklar bazen yavaş, bazen hızlı düşer.</small>
+        </button>
+      </div>
+
+      <button id="showTutorialButton" class="secondary-btn">
+        Oynanışı Tekrar Göster
+      </button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
